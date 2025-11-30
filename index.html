@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMPN 2 Madiun</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #1a1a1a;
+      --accent-color: #c6a700;
+      --nav-bg: rgba(255, 255, 255, 0.8);
+      --card-bg: #f8f8f8;
+      --border-color: #ddd;
+    }
+
+
+    body.dark {
+      --bg-color: #0d0d0d;
+      --text-color: #f1f1f1;
+      --accent-color: #c6a700;
+      --nav-bg: rgba(0, 0, 0, 0.8);
+      --card-bg: #1a1a1a;
+      --border-color: #333;
+    }
+
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.4s, color 0.4s;
+    }
+
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+
+    nav {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      border-bottom: 2px solid var(--accent-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+
+    nav h1 {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    nav ul li a {
+      color: var(--text-color);
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--accent-color);
+      transition: width 0.3s ease;
+    }
+
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+
+    .theme-toggle, select {
+      background-color: var(--accent-color);
+      color: var(--bg-color);
+      border: none;
+      border-radius: 20px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+
+    .theme-toggle:hover {
+      opacity: 0.8;
+    }
+
+
+    section {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+
+    section h2 {
+      font-size: 2rem;
+      color: var(--accent-color);
+      margin-bottom: 20px;
+    }
+
+
+    section p {
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+
+    .hero {
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('https://smpn2madiun.sch.id/wp-content/uploads/2019/04/IMG-20190410-WA0040-1-1024x576.jpg')
+        center/cover no-repeat;
+      color: #fff;
+    }
+
+
+    .program-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+
+    .program-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 25px;
+      width: 280px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      transition: 0.4s;
+    }
+
+
+    .program-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(198, 167, 0, 0.4);
+    }
+
+
+    iframe {
+      width: 100%;
+      max-width: 800px;
+      height: 400px;
+      border: 0;
+      border-radius: 15px;
+      margin-top: 25px;
+    }
+
+
+    footer {
+      background-color: var(--card-bg);
+      text-align: center;
+      padding: 15px;
+      border-top: 1px solid var(--accent-color);
+      font-size: 0.9rem;
+      color: var(--text-color);
+    }
+  </style>
+</head>
+<body class="light">
+
+
+  <nav>
+    <h1>SMPN 2 Madiun</h1>
+    <ul>
+      <li><a href="#beranda" data-text="nav-home">Beranda</a></li>
+      <li><a href="#profil" data-text="nav-profile">Profil</a></li>
+      <li><a href="#program" data-text="nav-program">Program</a></li>
+      <li><a href="#kontak" data-text="nav-contact">Kontak</a></li>
+    </ul>
+    <div class="controls">
+      <select id="language" onchange="changeLanguage()">
+        <option value="id">🇮🇩 Indonesia</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="es">🇪🇸 Español</option>
+      </select>
+      <button class="theme-toggle" onclick="toggleTheme()">🌙 Gelap</button>
+    </div>
+  </nav>
+
+
+  <section id="beranda" class="hero">
+    <h2 data-text="home-title">Selamat Datang di SMP Negeri 2 Madiun</h2>
+    <p data-text="home-desc">Sekolah unggulan yang berkomitmen mencetak generasi berprestasi, berkarakter, dan berbudaya.</p>
+  </section>
+
+
+  <section id="profil">
+    <h2 data-text="profile-title">Profil Sekolah</h2>
+    <p data-text="profile-desc">
+      SMP Negeri 2 Kota Madiun memiliki sejarah panjang dalam dunia pendidikan dan telah mencetak banyak siswa berprestasi.
+      Dengan guru profesional dan lingkungan belajar nyaman, kami terus berkembang menjadi sekolah unggulan.
+    </p>
+  </section>
+
+
+  <section id="program">
+    <h2 data-text="program-title">Program Unggulan</h2>
+    <div class="program-container">
+      <div class="program-card">
+        <h3 data-text="prog1-title">Kelas Literasi Digital</h3>
+        <p data-text="prog1-desc">Mengembangkan keterampilan teknologi dan kreativitas siswa di era digital.</p>
+      </div>
+      <div class="program-card">
+        <h3 data-text="prog2-title">Program Adiwiyata</h3>
+        <p data-text="prog2-desc">Menanamkan kepedulian terhadap lingkungan hidup dan kebersihan sekolah.</p>
+      </div>
+      <div class="program-card">
+        <h3 data-text="prog3-title">Olimpiade Akademik</h3>
+        <p data-text="prog3-desc">Membina siswa agar unggul di bidang sains, matematika, dan bahasa.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="kontak">
+    <h2 data-text="contact-title">Kontak Kami</h2>
+    <p data-text="contact-desc">
+      📍 Jl. H.A. Salim No.31, Kelurahan Pandean, Kecamatan Taman, Kota Madiun, Jawa Timur, 63133<br>
+      📞 (0351) 464336<br>
+      📧 smp2madiun@gmail.com<br><br>
+      Ikuti kami di Instagram:
+      <a href="https://www.instagram.com/smpn2madiun" target="_blank" style="color: var(--accent-color); font-weight: 600;">@smpn2madiun</a>
+    </p>
+    <iframe
+      src="https://www.google.com/maps?q=SMPN%202%20Kota%20Madiun%20Jl.%20H.A.%20Salim%20No.31%20Pandean%20Taman%20Kota%20Madiun&output=embed"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+  </section>
+
+
+  <footer>
+    <p>&copy; MUZAKKY MUHAMMAD MAHBUB 9D</p>
+  </footer>
+
+
+  <script>
+    const translations = {
+      id: {
+        "nav-home": "Beranda", "nav-profile": "Profil", "nav-program": "Program", "nav-contact": "Kontak",
+        "home-title": "Selamat Datang di SMP Negeri 2 Madiun",
+        "home-desc": "Sekolah unggulan yang berkomitmen mencetak generasi berprestasi, berkarakter, dan berbudaya.",
+        "profile-title": "Profil Sekolah",
+        "profile-desc": "SMP Negeri 2 Kota Madiun memiliki sejarah panjang dan telah mencetak banyak siswa berprestasi.",
+        "program-title": "Program Unggulan",
+        "prog1-title": "Kelas Literasi Digital",
+        "prog1-desc": "Mengembangkan keterampilan teknologi dan kreativitas siswa di era digital.",
+        "prog2-title": "Program Adiwiyata",
+        "prog2-desc": "Menanamkan kepedulian terhadap lingkungan hidup dan kebersihan sekolah.",
+        "prog3-title": "Olimpiade Akademik",
+        "prog3-desc": "Membina siswa agar unggul di bidang sains, matematika, dan bahasa.",
+        "contact-title": "Kontak Kami",
+        "contact-desc": "Hubungi kami untuk informasi lebih lanjut."
+      },
+      de: {
+        "nav-home": "Startseite", "nav-profile": "Profil", "nav-program": "Programme", "nav-contact": "Kontakt",
+        "home-title": "Willkommen an der SMP Negeri 2 Madiun",
+        "home-desc": "Eine führende Schule, die engagiert ist, leistungsstarke und charaktervolle Schüler hervorzubringen.",
+        "profile-title": "Schulprofil",
+        "profile-desc": "Die SMP Negeri 2 Madiun hat eine lange Geschichte und viele erfolgreiche Schüler hervorgebracht.",
+        "program-title": "Hauptprogramme",
+        "prog1-title": "Digitale Literatursklasse",
+        "prog1-desc": "Fördert technologische Fähigkeiten und Kreativität der Schüler.",
+        "prog2-title": "Adiwiyata Programm",
+        "prog2-desc": "Fördert Umweltbewusstsein und Sauberkeit in der Schule.",
+        "prog3-title": "Akademische Olympiade",
+        "prog3-desc": "Fördert Exzellenz in Naturwissenschaften, Mathematik und Sprachen.",
+        "contact-title": "Kontakt",
+        "contact-desc": "Kontaktieren Sie uns für weitere Informationen."
+      },
+      ar: {
+        "nav-home": "الصفحة الرئيسية", "nav-profile": "الملف الشخصي", "nav-program": "البرامج", "nav-contact": "اتصال",
+        "home-title": "مرحبًا بكم في المدرسة الإعدادية الثانية ماديو",
+        "home-desc": "مدرسة متميزة تلتزم بتخريج جيل ناجح وذو شخصية وقيم.",
+        "profile-title": "ملف المدرسة",
+        "profile-desc": "تمتلك SMP Negeri 2 Madiun تاريخًا طويلًا وتخرج العديد من الطلاب المتميزين.",
+        "program-title": "البرامج المميزة",
+        "prog1-title": "فصل محو الأمية الرقمية",
+        "prog1-desc": "تطوير مهارات الطلاب التقنية والإبداعية في العصر الرقمي.",
+        "prog2-title": "برنامج أديوياتا",
+        "prog2-desc": "غرس الوعي البيئي ونظافة المدرسة.",
+        "prog3-title": "الأولمبياد الأكاديمية",
+        "prog3-desc": "إعداد الطلاب للتفوق في العلوم والرياضيات واللغات.",
+        "contact-title": "اتصل بنا",
+        "contact-desc": "اتصل بنا لمزيد من المعلومات."
+      },
+      fr: {
+        "nav-home": "Accueil", "nav-profile": "Profil", "nav-program": "Programmes", "nav-contact": "Contact",
+        "home-title": "Bienvenue au collège SMP Negeri 2 Madiun",
+        "home-desc": "Une école d'excellence formant des élèves compétents, cultivés et responsables.",
+        "profile-title": "Profil de l'école",
+        "profile-desc": "SMPN 2 Madiun possède une longue histoire et de nombreux élèves brillants.",
+        "program-title": "Programmes phares",
+        "prog1-title": "Classe de littératie numérique",
+        "prog1-desc": "Développe les compétences technologiques et la créativité des élèves.",
+        "prog2-title": "Programme Adiwiyata",
+        "prog2-desc": "Favorise la conscience écologique et la propreté de l’école.",
+        "prog3-title": "Olympiade académique",
+        "prog3-desc": "Encourage l'excellence en sciences, mathématiques et langues.",
+        "contact-title": "Nous contacter",
+        "contact-desc": "Contactez-nous pour plus d'informations."
+      },
+      es: {
+        "nav-home": "Inicio", "nav-profile": "Perfil", "nav-program": "Programas", "nav-contact": "Contacto",
+        "home-title": "Bienvenido a SMP Negeri 2 Madiun",
+        "home-desc": "Una escuela destacada comprometida con formar estudiantes exitosos y con valores.",
+        "profile-title": "Perfil de la escuela",
+        "profile-desc": "SMPN 2 Madiun tiene una larga historia y ha formado a muchos estudiantes destacados.",
+        "program-title": "Programas destacados",
+        "prog1-title": "Clase de alfabetización digital",
+        "prog1-desc": "Desarrolla habilidades tecnológicas y creatividad de los estudiantes.",
+        "prog2-title": "Programa Adiwiyata",
+        "prog2-desc": "Promueve la conciencia ambiental y la limpieza escolar.",
+        "prog3-title": "Olimpiada académica",
+        "prog3-desc": "Fomenta la excelencia en ciencias, matemáticas y lenguas.",
+        "contact-title": "Contáctanos",
+        "contact-desc": "Comunícate con nosotros para más información."
+      }
+    };
+
+
+    function changeLanguage() {
+      const lang = document.getElementById('language').value;
+      document.querySelectorAll('[data-text]').forEach(el => {
+        const key = el.getAttribute('data-text');
+        el.innerHTML = translations[lang][key];
+      });
+      document.dir = lang === "ar" ? "rtl" : "ltr";
+    }
+
+
+    function toggleTheme() {
+      const body = document.body;
+      const btn = document.querySelector('.theme-toggle');
+      body.classList.toggle('dark');
+      btn.textContent = body.classList.contains('dark') ? '☀️ Terang' : '🌙 Gelap';
+    }
+  </script>
+
+
+</body>
+</html>
+
+
+
+
+
+
